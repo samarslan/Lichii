@@ -3,7 +3,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstring>
 
 #include <NIS_Config.h>
 
@@ -14,10 +13,36 @@ namespace NIS {
 namespace {
 
 Config CopyFromSdk(const NISConfig& src) {
-    Config dst{};
-    static_assert(sizeof(dst) <= sizeof(src));
-    std::memcpy(&dst, &src, sizeof(dst));
-    return dst;
+    return Config{
+        .kDetectRatio = src.kDetectRatio,
+        .kDetectThres = src.kDetectThres,
+        .kMinContrastRatio = src.kMinContrastRatio,
+        .kRatioNorm = src.kRatioNorm,
+        .kContrastBoost = src.kContrastBoost,
+        .kEps = src.kEps,
+        .kSharpStartY = src.kSharpStartY,
+        .kSharpScaleY = src.kSharpScaleY,
+        .kSharpStrengthMin = src.kSharpStrengthMin,
+        .kSharpStrengthScale = src.kSharpStrengthScale,
+        .kSharpLimitMin = src.kSharpLimitMin,
+        .kSharpLimitScale = src.kSharpLimitScale,
+        .kScaleX = src.kScaleX,
+        .kScaleY = src.kScaleY,
+        .kDstNormX = src.kDstNormX,
+        .kDstNormY = src.kDstNormY,
+        .kSrcNormX = src.kSrcNormX,
+        .kSrcNormY = src.kSrcNormY,
+        .kInputViewportOriginX = src.kInputViewportOriginX,
+        .kInputViewportOriginY = src.kInputViewportOriginY,
+        .kInputViewportWidth = src.kInputViewportWidth,
+        .kInputViewportHeight = src.kInputViewportHeight,
+        .kOutputViewportOriginX = src.kOutputViewportOriginX,
+        .kOutputViewportOriginY = src.kOutputViewportOriginY,
+        .kOutputViewportWidth = src.kOutputViewportWidth,
+        .kOutputViewportHeight = src.kOutputViewportHeight,
+        .reserved0 = src.reserved0,
+        .reserved1 = src.reserved1,
+    };
 }
 
 } // namespace
