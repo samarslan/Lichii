@@ -43,6 +43,8 @@ GLuint Layer::ConfigureDraw(std::array<GLfloat, 3 * 2>& out_matrix,
     FramebufferTextureInfo info = PrepareRenderTarget(framebuffer);
     auto crop = Tegra::NormalizeCrop(framebuffer, info.width, info.height);
     GLuint texture = info.display_texture;
+    u32 input_width = info.scaled_width;
+    u32 input_height = info.scaled_height;
 
     auto anti_aliasing = filters.get_anti_aliasing();
     if (anti_aliasing != Settings::AntiAliasing::None) {
@@ -65,6 +67,8 @@ GLuint Layer::ConfigureDraw(std::array<GLfloat, 3 * 2>& out_matrix,
             texture = std::get<SMAA>(anti_alias).Draw(program_manager, info.display_texture);
             break;
         }
+        input_width = static_cast<u32>(viewport_width);
+        input_height = static_cast<u32>(viewport_height);
     }
 
     glDisablei(GL_SCISSOR_TEST, 0);
@@ -81,7 +85,7 @@ GLuint Layer::ConfigureDraw(std::array<GLfloat, 3 * 2>& out_matrix,
             nis.emplace(layout.screen.GetWidth(), layout.screen.GetHeight());
         }
 
-        texture = nis->Draw(program_manager, texture, info.scaled_width, info.scaled_height, crop);
+        texture = nis->Draw(program_manager, texture, input_width, input_height, crop);
     }
 
     out_matrix =
