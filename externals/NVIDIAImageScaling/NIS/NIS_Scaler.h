@@ -22,6 +22,7 @@
 //---------------------------------------------------------------------------------
 // NVIDIA Image Scaling SDK  - v1.0.3
 //---------------------------------------------------------------------------------
+// Local Lichii portability modifications are documented in ../README.md.
 // The NVIDIA Image Scaling SDK provides a single spatial scaling and sharpening algorithm
 // for cross-platform support. The scaling algorithm uses a 6-tap scaling filter combined
 // with 4 directional scaling and adaptive sharpening filters, which creates nice smooth images
