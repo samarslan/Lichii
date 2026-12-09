@@ -79,6 +79,35 @@ TEST_CASE("NIS plan selects Scale, Sharpen, or Skip according to viewport ratio"
     }
 }
 
+TEST_CASE("NIS plan disables sharpening at 0% sharpness while preserving positive sharpness",
+          "[video_core][nis]") {
+    const Common::Rectangle<f32> full_crop{0.0f, 0.0f, 1.0f, 1.0f};
+    const f32 zero_sharpness = NIS::SharpnessFromSlider(200);
+    REQUIRE(zero_sharpness == 0.0f);
+
+    SECTION("Scale mode zeroes sharpening strength at 0% and preserves it when positive") {
+        const auto zero_plan = NIS::BuildPlan(1280, 720, 2560, 1440, full_crop, zero_sharpness);
+        CHECK(zero_plan.mode == NIS::Mode::Scale);
+        CHECK(zero_plan.config.kSharpStrengthMin == 0.0f);
+        CHECK(zero_plan.config.kSharpStrengthScale == 0.0f);
+
+        const auto sharp_plan = NIS::BuildPlan(1280, 720, 2560, 1440, full_crop, 0.5f);
+        CHECK(sharp_plan.mode == NIS::Mode::Scale);
+        CHECK(sharp_plan.config.kSharpStrengthScale > 0.0f);
+    }
+
+    SECTION("Sharpen mode zeroes sharpening strength at 0% and preserves it when positive") {
+        const auto zero_plan = NIS::BuildPlan(1920, 1080, 1920, 1080, full_crop, zero_sharpness);
+        CHECK(zero_plan.mode == NIS::Mode::Sharpen);
+        CHECK(zero_plan.config.kSharpStrengthMin == 0.0f);
+        CHECK(zero_plan.config.kSharpStrengthScale == 0.0f);
+
+        const auto sharp_plan = NIS::BuildPlan(1920, 1080, 1920, 1080, full_crop, 0.5f);
+        CHECK(sharp_plan.mode == NIS::Mode::Sharpen);
+        CHECK(sharp_plan.config.kSharpStrengthScale > 0.0f);
+    }
+}
+
 TEST_CASE("NIS plan handles cropped viewports and axis flips", "[video_core][nis]") {
     SECTION("Sub-viewport crop sets origin and viewport size") {
         const Common::Rectangle<f32> crop{160.0f / 1280.0f, 90.0f / 720.0f, 1120.0f / 1280.0f,

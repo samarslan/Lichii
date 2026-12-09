@@ -83,6 +83,11 @@ Plan BuildPlan(u32 input_texture_width, u32 input_texture_height, u32 output_wid
     }
 
     plan.config = CopyFromSdk(sdk_config);
+    if (sharpness <= 0.0f) {
+        // Override the SDK's residual dark-pixel strength floor so 0% truly disables sharpening.
+        plan.config.kSharpStrengthMin = 0.0f;
+        plan.config.kSharpStrengthScale = 0.0f;
+    }
     plan.output_crop = Common::Rectangle<f32>{
         flip_h ? 1.0f : 0.0f,
         flip_v ? 1.0f : 0.0f,
