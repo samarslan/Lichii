@@ -71,6 +71,26 @@ GLuint NIS::Draw(ProgramManager& program_manager, GLuint texture, u32 input_imag
         return texture;
     }
 
+    GLint prev_ubo = 0;
+    GLint64 prev_ubo_start = 0;
+    GLint64 prev_ubo_size = 0;
+    glGetIntegeri_v(GL_UNIFORM_BUFFER_BINDING, 0, &prev_ubo);
+    glGetInteger64i_v(GL_UNIFORM_BUFFER_START, 0, &prev_ubo_start);
+    glGetInteger64i_v(GL_UNIFORM_BUFFER_SIZE, 0, &prev_ubo_size);
+
+    GLint prev_img_name = 0;
+    GLint prev_img_level = 0;
+    GLboolean prev_img_layered = GL_FALSE;
+    GLint prev_img_layer = 0;
+    GLint prev_img_access = GL_READ_ONLY;
+    GLint prev_img_format = GL_RGBA8;
+    glGetIntegeri_v(GL_IMAGE_BINDING_NAME, 0, &prev_img_name);
+    glGetIntegeri_v(GL_IMAGE_BINDING_LEVEL, 0, &prev_img_level);
+    glGetBooleani_v(GL_IMAGE_BINDING_LAYERED, 0, &prev_img_layered);
+    glGetIntegeri_v(GL_IMAGE_BINDING_LAYER, 0, &prev_img_layer);
+    glGetIntegeri_v(GL_IMAGE_BINDING_ACCESS, 0, &prev_img_access);
+    glGetIntegeri_v(GL_IMAGE_BINDING_FORMAT, 0, &prev_img_format);
+
     glNamedBufferSubData(config_ubo.handle, 0, sizeof(plan.config), &plan.config);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, config_ubo.handle);
     glBindTextureUnit(0, texture);
@@ -93,6 +113,17 @@ GLuint NIS::Draw(ProgramManager& program_manager, GLuint texture, u32 input_imag
 
     glMemoryBarrier(GL_TEXTURE_FETCH_BARRIER_BIT | GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
     program_manager.RestoreGuestCompute();
+
+    if (prev_ubo != 0 && prev_ubo_size > 0) {
+        glBindBufferRange(GL_UNIFORM_BUFFER, 0, static_cast<GLuint>(prev_ubo),
+                          static_cast<GLintptr>(prev_ubo_start),
+                          static_cast<GLsizeiptr>(prev_ubo_size));
+    } else {
+        glBindBufferBase(GL_UNIFORM_BUFFER, 0, static_cast<GLuint>(prev_ubo));
+    }
+    glBindImageTexture(0, static_cast<GLuint>(prev_img_name), prev_img_level, prev_img_layered,
+                       prev_img_layer, static_cast<GLenum>(prev_img_access),
+                       static_cast<GLenum>(prev_img_format));
 
     crop_rect = plan.output_crop;
     return output_tex.handle;
