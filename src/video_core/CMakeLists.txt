@@ -195,6 +195,8 @@ add_library(video_core STATIC
     renderer_vulkan/present/fsr.h
     renderer_vulkan/present/fsr3.cpp
     renderer_vulkan/present/fsr3.h
+    renderer_vulkan/present/nis.cpp
+    renderer_vulkan/present/nis.h
     renderer_vulkan/present/fxaa.cpp
     renderer_vulkan/present/fxaa.h
     renderer_vulkan/present/hdr_convert.cpp
@@ -527,6 +529,8 @@ if (ENABLE_OPENGL)
         renderer_opengl/present/filters.h
         renderer_opengl/present/fsr.cpp
         renderer_opengl/present/fsr.h
+        renderer_opengl/present/nis.cpp
+        renderer_opengl/present/nis.h
         renderer_opengl/present/fxaa.cpp
         renderer_opengl/present/fxaa.h
         renderer_opengl/present/layer.cpp

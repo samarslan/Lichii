@@ -10,6 +10,7 @@
 #include "video_core/renderer_opengl/present/fsr.h"
 #include "video_core/renderer_opengl/present/fxaa.h"
 #include "video_core/renderer_opengl/present/layer.h"
+#include "video_core/renderer_opengl/present/nis.h"
 #include "video_core/renderer_opengl/present/present_uniforms.h"
 #include "video_core/renderer_opengl/present/smaa.h"
 #include "video_core/surface.h"
@@ -75,6 +76,12 @@ GLuint Layer::ConfigureDraw(std::array<GLfloat, 3 * 2>& out_matrix,
 
         texture = fsr->Draw(program_manager, texture, info.scaled_width, info.scaled_height, crop);
         crop = {0, 0, 1, 1};
+    } else if (filters.get_scaling_filter() == Settings::ScalingFilter::Nis) {
+        if (!nis || nis->NeedsRecreation(layout.screen)) {
+            nis.emplace(layout.screen.GetWidth(), layout.screen.GetHeight());
+        }
+
+        texture = nis->Draw(program_manager, texture, info.scaled_width, info.scaled_height, crop);
     }
 
     out_matrix =
