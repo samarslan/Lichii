@@ -23,5 +23,9 @@ The NVIDIA Image Scaling (NIS) spatial upscaler and adaptive directional sharpen
        conversion UB on `dstX == 0` / `dstY == 0` when `kScale < 1.0`.
     3. Clamped the four 64-phase table indices (`fx_int`, `fy_int`, `pphase_p45`, `pphase_p135`)
        to `[0, kPhaseCount - 1]` so float rounding near `1.0` cannot index past `shCoefScaler[63]`.
+    4. Converted `srcBlockStartX`/`srcBlockStartY`, `px`/`py`, and (when `NIS_VIEWPORT_SUPPORT`
+       is enabled) `kInputViewportOriginX`/`kInputViewportOriginY` to `NVF(...)` before adding
+       `kShift` in `NVScaler` so negative `srcBlockStartX`/`srcBlockStartY` (e.g. `-1` at 2x
+       upscaling) cannot wrap to a large unsigned integer when added to `uint px`/`py`.
 - `src/video_core/host_shaders/nis_common.glsl` adapts the binding/entry-point glue from the SDK's
   `NIS/NIS_Main.glsl` (MIT) and retains its full MIT notice.

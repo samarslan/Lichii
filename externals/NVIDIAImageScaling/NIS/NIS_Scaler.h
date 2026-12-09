@@ -641,11 +641,11 @@ void NVScaler(NVU2 blockIdx, NVU threadIdx)
             // - (kSupportSize - 1) / 2 to shift by the kernel support size
             NVF kShift = 0.5f - (kSupportSize - 1) / 2;
 #if NIS_VIEWPORT_SUPPORT
-            const NVF tx = (srcBlockStartX + px + kInputViewportOriginX + kShift) * kSrcNormX;
-            const NVF ty = (srcBlockStartY + py + kInputViewportOriginY + kShift) * kSrcNormY;
+            const NVF tx = (NVF(srcBlockStartX) + NVF(px) + NVF(kInputViewportOriginX) + kShift) * kSrcNormX;
+            const NVF ty = (NVF(srcBlockStartY) + NVF(py) + NVF(kInputViewportOriginY) + kShift) * kSrcNormY;
 #else
-            const NVF tx = (srcBlockStartX + px + kShift) * kSrcNormX;
-            const NVF ty = (srcBlockStartY + py + kShift) * kSrcNormY;
+            const NVF tx = (NVF(srcBlockStartX) + NVF(px) + kShift) * kSrcNormX;
+            const NVF ty = (NVF(srcBlockStartY) + NVF(py) + kShift) * kSrcNormY;
 #endif
             NVF p[2][2];
 #if NIS_TEXTURE_GATHER
