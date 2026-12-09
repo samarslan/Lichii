@@ -548,8 +548,8 @@
     <string name="renderer_resolution_locked">Resolution: Locked to 1x so turf points and the special gauge count correctly.</string>
     <string name="renderer_vsync">VSync mode</string>
     <string name="renderer_scaling_filter">Window adapting filter</string>
-    <string name="fsr_sharpness">FSR/SGSR sharpness</string>
-    <string name="fsr_sharpness_description">Determines how sharpened the image will look while using FSR or SGSR filters</string>
+    <string name="fsr_sharpness">FSR/SGSR/NIS sharpness</string>
+    <string name="fsr_sharpness_description">Determines how sharpened the image will look while using FSR, SGSR, or NVIDIA Image Scaling filters</string>
     <string name="renderer_anti_aliasing">Anti-aliasing method</string>
     <string name="oot_anti_aliasing">Ocarina of Time anti-aliasing</string>
     <string name="oot_anti_aliasing_description">The Legend of Zelda: Ocarina of Time only. Game: the game\'s own anti-aliasing network, which sharpens heavily. No sharpening: the image as the game renders it, without the network (faster; pairs well with a higher resolution). Takes effect when the game starts.</string>
@@ -1180,6 +1180,7 @@
     <string name="scaling_filter_mmpx" translatable="false">MMPX</string>
     <string name="scaling_filter_sgsr" translatable="false">Snapdragon GSR</string>
     <string name="scaling_filter_sgsr_edge" translatable="false">Snapdragon GSR EdgeDir</string>
+    <string name="scaling_filter_nis" translatable="false">NVIDIA Image Scaling (NIS)</string>
 
     <!-- Anti-Aliasing -->
     <string name="anti_aliasing_none">None</string>
