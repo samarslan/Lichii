@@ -106,6 +106,7 @@ private:
 
     Settings::AntiAliasing anti_alias_setting{};
     std::variant<std::monostate, FXAA, SMAA> anti_alias{};
+    VkExtent2D anti_alias_extent{};
     std::optional<HdrConvert> hdr_convert{};
     std::variant<std::monostate, SGSR, FSR, FSR3, NIS> sr_filter{};
 #ifdef HAS_RESHADE
