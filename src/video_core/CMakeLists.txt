@@ -70,6 +70,8 @@ add_library(video_core STATIC
     fsr.cpp
     fsr.h
     fsr4_support.h
+    nis.cpp
+    nis.h
     ocarina_camera.h
     game_dlss_status.cpp
     game_dlss_status.h
@@ -579,6 +581,7 @@ if (ENABLE_OPENGL)
 endif()
 
 target_link_libraries(video_core PUBLIC common core)
+target_include_directories(video_core SYSTEM PRIVATE "${CMAKE_SOURCE_DIR}/externals/NVIDIAImageScaling/NIS")
 if(WIN32)
     target_link_libraries(video_core PRIVATE advapi32)
 endif()
